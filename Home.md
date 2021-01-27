@@ -3,4 +3,4 @@ Welcome to the OpenDR wiki!
 ## Installation of the OpenDR toolkit
 
 ## Development Guidelines
-- [Adding New Tool](/cyberbotics/webots/wiki/Adding-New-Tool/)
+- [Adding New Tool](/tasostefas/opendr_internal/wiki/Adding-New-Tool/)
