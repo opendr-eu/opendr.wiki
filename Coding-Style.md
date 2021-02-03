@@ -2,7 +2,7 @@ This page defines the global coding style and Python and C coding styles. C++ co
   * [Generic Coding Style](#generic-coding-style)
   * [Python Coding Style](#python-coding-style)
   * [C Coding Style](#c-coding-style)
-  * [C++ Coding Style](cpp_coding_style.md)
+  * [C++ Coding Style](/tasostefas/opendr_internal/wiki/CPP-Coding-Style)
 
 ## Generic Coding Style
 
