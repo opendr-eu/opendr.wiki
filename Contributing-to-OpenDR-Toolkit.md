@@ -1,5 +1,3 @@
-# Contributing to OpenDR Toolkit
-
 OpenDR Toolkit welcomes contributions to our open source project on GitHub.
 When contributing please follow the OpenDR Code of Conduct.
 
