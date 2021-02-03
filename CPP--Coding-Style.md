@@ -1,5 +1,3 @@
-## C++ Coding Style
-
 Table of contents:
 - [Tools](#tools)
 - [Naming Conventions](#naming-conventions)
