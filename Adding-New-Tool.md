@@ -1,48 +1,45 @@
 New tools added to the OpenDR GitHub repo should provide the following files:
 * source code to apply the tool for training and inference
-* unit tests
 * documentation of the tools including:
   * a short description of the method itself.
     It is not necessary to give all the details, but it is good to link to the related paper or reference if any.
   * details description of the API needed by the user to apply the tool to her scenario
   * step-by-step description about how to run the example
+* unit tests
 * example (preferably using Webots) of how to apply the tool to a scenario
 
 The following instructions will provide paths using the following wildcards:
-* `<type>`: tool type, e.g., `control`, `perception`, `planning`, `navigation`
+* `<type>`: tool type, e.g., `control`, `perception`, `planning`
 * `<task_name>`: task addressed by the tool, for example "pose_estimation"
 * `<algorithm_name>`: name of the algorithms used to solve the task, for example "lightweight_open_pose"
 
-## Code
+## Source Code
 
 ### New Tool Public API
 New tools should follow the OpenDR code guidelines and ensure a common interface:
-* the public API should extend the the `engine.BaseLearner` anstract class and implement these functions:
-    * save(): 
-    * load()
-    * optimize()
-    * reset()
+* the public API should extend the the [`engine.BaseLearner`](/tasostefas/opendr_internal/blob/master/src/engine/learners.py#L18) abstract class
 * all the perception algorithms should inherit and extent the `engine.Learner` class and implement these methods:
     * fit()
     * eval()
     * infer()
-* they should be compatible with the style guidelines (TODO)
+* the public API should use the [OpenDR data wrappers](/tasostefas/opendr_internal/blob/master/src/engine/data.py) to provide a homogeneous API
+* they should be compatible with the [style guidelines](/tasostefas/opendr_internal/wiki/Coding-Style/)
 
-### Sources Path
+### Files
 
 The source code of the tool has to be stored in the `/src/<type>/<task_name>/<algorithm_name>` folder.
 The expected files are:
 1. `README.md`: containing a short description of the task and algorithms (1-2 lines), the list of the sources of third-party code (if any) and the modifications to the original code
 2. `<algorithm_name>_learner.py`: main class providing the entry point to the functionality
 3. `algorithm/`: folder containing the algorithm implementation
+4. `dependencies.ini`: list of dependencies needed to run the tool. See [Dependencies](#dependencies) section for more details about the format.
 
 ### CI tests
 
 The files in `/src` are tested by the CI (Continuous Integration) system to check the compatibility with the OpenDR guidelines.
 Tests on original files taken from third-party that are copied and pasted without modifications can be skipped.
 In particular the OpenDR license test should be skipped because it is now allowed to change license and copyrights of third-party code.
-It is possible to skip tests for a folder by adding the path to the `skippedDirectoryPaths` variable in the test itself:
-https://github.com/tasostefas/opendr_internal/blob/12982dfac04ea47366c08d05e642e49b58ad3dc0/tests/sources/test_license.py#L81-L83
+It is possible to skip tests for a folder by adding the path to the `skippedDirectoryPaths` variable in the [test itself](https://github.com/tasostefas/opendr_internal/blob/12982dfac04ea47366c08d05e642e49b58ad3dc0/tests/sources/test_license.py#L81-L83).
  
 ### Third-party Code and License
 
@@ -58,7 +55,35 @@ So, third-party code integrated in OpenDR toolkit should also be permissive.
 Non-commercial licensed code cannot be integrated.
 Common compatible licenses are:
 * MIT
-* BSD
+* BSD: 3-clause and 2-clause (but not 4-clause)
+You can find more details here: http://www.apache.org/legal/resolved.html#category-a
+
+### Dependencies
+
+Dependencies will be automatically installed using a script and the Makefile system.
+For each tool, a `dependencies.ini` file should be created listing all the dependencies required to run the method.
+This file should be written using the [INI format](https://en.wikipedia.org/wiki/INI_file).
+Two different sections will be supported:
+* `runtime`: includes dependencies required to execute the tool
+* `compilation`: includes dependencies required to compile the C/C++ code 
+Python tools requires `runtime` dependencies only.
+
+In each section one of the following keys can be used:
+* `python`: listing the python modules. The value syntax should be the [standard pip requirements file format](https://pip.pypa.io/en/stable/reference/pip_install/#requirements-file-format)
+* `linux`: listing all the system packages required on Linux systems that will be installed using the system package manager
+* `macOS`: not implemented yet
+* `windows`: not implemented yet
+
+Here is a sample `dependencies.ini` file.
+```ini
+[runtime]
+python=torch==1.7.1
+       opencv-python
+linux=unzip wget
+
+[compilation]
+linux=g++
+```
 
 ## Documentation
 All the documentation needed by the user should be added in the `/docs/reference` folder, i.e. in the Reference Manual of the OpenDR toolkit.
@@ -83,6 +108,16 @@ This includes the description of the function arguments, returned values, and fu
 The last section of the documentation page should include the step-by-step instructions to run the provided example.
 A short description of the example and the expected result should able be included.
 
+## Unit tests
+
+Unit tests are run by the CI system regularly (e.g., every night) or upon request from a GitHub Pull Request.
+For each tool we should provide some tests to check the main tool functionalities and check for regression issues.
+The test file should be added at `/test/sources/tools/<type>/<task_name>/<algorithm_name>`.
+For Python implementation the [Python `unittest` framework](https://docs.python.org/3/library/unittest.html) is used.
+
+If the test needed specific dependencies besides the tool dependencies, they should be added in [`/tests/sources/requirements.txt`](/tasostefas/opendr_internal/blob/master/tests/sources/requirements.txt).
+This file uses the standard [pip requirements file format](https://pip.pypa.io/en/stable/reference/pip_install/#requirements-file-format).
+
 ## Example
 The example files have to be added in a dedicated folder in the `/projects` folder.
 For example: ``/projects/<type>/<task_name>/algorithm_name``
@@ -91,4 +126,6 @@ It should preferably be a Webots project.
 
 Keeping in mind that OpenDR is a set of many different tools it is important to carefully choose the dependencies and try when possible and meaningful to reuse dependencies already included instead of adding new ones.
 New dependencies needed to run this specific example and that are not generically needed to run the tool, should be listed in the ``/projects/<type>/<task_name>/<algorithm_name>/dependencies.ini`` file.
-More information about listing dependencies is specified in section (TODO).
+More information about listing dependencies is specified in the [Dependencies](#dependencies) section.
+
+The example should be designed in such a was that it is as simple and fast to execute as possible but still providing a meaningful application example.
