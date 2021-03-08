@@ -7,6 +7,8 @@ New tools added to the OpenDR GitHub repo should provide the following files:
   * step-by-step description about how to run the example
 * unit tests
 * example (preferably using Webots) of how to apply the tool to a scenario
+* at least one pretrained model ready for inference
+
 
 The following instructions will provide paths using the following wildcards:
 * `<type>`: tool type, e.g., `control`, `perception`, `planning`
@@ -129,3 +131,27 @@ New dependencies needed to run this specific example and that are not genericall
 More information about listing dependencies is specified in the [Dependencies](#dependencies) section.
 
 The example should be designed in such a was that it is as simple and fast to execute as possible but still providing a meaningful application example.
+
+## PR checklist
+
+Please check all these points before contributing a tool:
+
+
+1. The main functionality is provided in a Learner-based class.
+2. The Learner implementation follows the function signatures provided in Appendix A.1 of D2.1.
+3. infer(), train() and eval() work correctly with OpenDR data types (e.g., Dataset, Image, Target, etc.).
+4. save() and load() functions are provided.
+5. Data format specifications (Section 5.10.2 of D2.1) are followed for trained models.
+6. Any binary models or data are removed from the contributed files. Binary models and/or data should go to the FTP server.
+7. There is no *duplicate* functionality in the code that is provided elsewhere (e.g. pip package, other repo that can be linked, etc.). If so, this should not be re-included in the repository.
+8. There is no leftover functionality that is not going to be used in the contributed code. If so, this should be removed to make the code easier to maintain.
+9. Appropriate tests to ensure that my code runs correctly (at least one interface check that checks that model works correctly with OpenDR datatypes and at least one functionality check with a pre-trained model).
+10. Documentation has been included.
+11. At least one pre-trained model is provided.
+12. A meaningful name has been used for the PR.
+
+
+Nice to have (not mandatory at the moment):
+1. C-based Inference Interface 
+2. DL model optimization targeting specific platforms based a third-party tool (e.g., ONNX, TensorRT, etc.)
+
