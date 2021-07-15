@@ -1,3 +1,12 @@
+### Get Repository Submodules
+
+To get all the submodules type the following instruction in the terminal:
+```
+git submodule init
+git submodule update
+```
+
+
 ### Environment Setup
 
 The OpenDR development system can be properly setup executing the following instruction in the terminal:
