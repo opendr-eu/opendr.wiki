@@ -1,7 +1,7 @@
 ### Get Repository Submodules
 
 To get all the submodules type the following instruction in the terminal:
-```
+```sh
 git submodule init
 git submodule update
 ```
