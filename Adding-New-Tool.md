@@ -13,13 +13,13 @@ New tools added to the OpenDR GitHub repo should provide the following files:
 The following instructions will provide paths using the following wildcards:
 * `<type>`: tool type, e.g., `control`, `perception`, `planning`
 * `<task_name>`: task addressed by the tool, for example "pose_estimation"
-* `<algorithm_name>`: name of the algorithms used to solve the task, for example "lightweight_open_pose"
+* `<algorithm_name>`: name of the algorithms used to solve the task, for example, "lightweight_open_pose"
 
 ## Source Code
 
 ### New Tool Public API
 New tools should follow the OpenDR code guidelines and ensure a common interface:
-* the public API should extend the the [`engine.BaseLearner`](/tasostefas/opendr_internal/blob/master/src/engine/learners.py#L18) abstract class
+* the public API should extend the [`engine.BaseLearner`](/tasostefas/opendr_internal/blob/master/src/engine/learners.py#L18) abstract class
 * all the perception algorithms should inherit and extent the `engine.Learner` class and implement these methods:
     * fit()
     * eval()
@@ -31,7 +31,7 @@ New tools should follow the OpenDR code guidelines and ensure a common interface
 
 The source code of the tool has to be stored in the `/src/<type>/<task_name>/<algorithm_name>` folder.
 The expected files are:
-1. `README.md`: containing a short description of the task and algorithms (1-2 lines), the list of the sources of third-party code (if any) and the modifications to the original code
+1. `README.md`: containing a short description of the task and algorithms (1-2 lines), the list of the sources of third-party code (if any), and the modifications to the original code
 2. `<algorithm_name>_learner.py`: main class providing the entry point to the functionality
 3. `algorithm/`: folder containing the algorithm implementation
 4. `dependencies.ini`: list of dependencies needed to run the tool. See [Dependencies](#dependencies) section for more details about the format.
@@ -40,7 +40,7 @@ The expected files are:
 
 The files in `/src` are tested by the CI (Continuous Integration) system to check the compatibility with the OpenDR guidelines.
 Tests on original files taken from third-party that are copied and pasted without modifications can be skipped.
-In particular the OpenDR license test should be skipped because it is now allowed to change license and copyrights of third-party code.
+In particular, the OpenDR license test should be skipped because it is now allowed to change license and copyrights of third-party code.
 It is possible to skip tests for a folder by adding the path to the `skippedDirectoryPaths` variable in the [test itself](https://github.com/tasostefas/opendr_internal/blob/12982dfac04ea47366c08d05e642e49b58ad3dc0/tests/sources/test_license.py#L81-L83).
  
 ### Third-party Code and License
@@ -48,12 +48,12 @@ It is possible to skip tests for a folder by adding the path to the `skippedDire
 If not modified and available on a public GitHub repo, third-party code should be linked (as a "submodule") instead of copied in the OpenDR repository.
 If not available on a GitHub repo or some modifications are applied:
 * commit the algorithms sources in the OpenDR repo
-* specify the link to the original code in the tool `README.md` file, the author and list all the modifications
+* specify the link to the original code in the tool `README.md` file, the author, and list all the modifications
 
 OpenDR license doesn't have to be applied on third-party code!
 
 OpenDR Apache License version 2.0 is a permissive license: work can be redistributed even for commercial use.
-So, third-party code integrated in OpenDR toolkit should also be permissive.
+So, third-party code integrated into the OpenDR toolkit should also be permissive.
 Non-commercial licensed code cannot be integrated.
 Common compatible licenses are:
 * MIT
@@ -68,10 +68,11 @@ This file should be written using the [INI format](https://en.wikipedia.org/wiki
 Two different sections will be supported:
 * `runtime`: includes dependencies required to execute the tool
 * `compilation`: includes dependencies required to compile the C/C++ code 
-Python tools requires `runtime` dependencies only.
+Python tools require `runtime` dependencies only.
 
 In each section one of the following keys can be used:
 * `python`: listing the python modules. The value syntax should be the [standard pip requirements file format](https://pip.pypa.io/en/stable/reference/pip_install/#requirements-file-format)
+* `python-dependencies`: listing additional python packages that will be installed before the `python` dependencies to resolve prerequisites
 * `linux`: listing all the system packages required on Linux systems that will be installed using the system package manager
 * `macOS`: not implemented yet
 * `windows`: not implemented yet
@@ -98,12 +99,12 @@ Adding documentation directly in the code is recommended to make the code more r
 But this is not considered part of the OpenDR API documentation needed to use the toolkit.
 
 ### Description of the method
-This include a description of the method: what is the purpose of the method, which are the techniques used, overview of the performance etc.
+This includes a description of the method: what is the purpose of the method, which are the techniques used, an overview of the performance, etc.
 This is not intended to be a detailed description of how the method is implemented or all the research behind it, but it should give enough information to the user to understand if this method could be applied to his scenario.
-It it good to link to the related paper or similar, so that interested users can look into the details.
+It is good to link to the related paper or similar so that interested users can look into the details.
 
 ### Specifications of the API
-All the public method of the tool have to be listed and described.
+All the public methods of the tool have to be listed and described.
 This includes the description of the function arguments, returned values, and functionality.
 
 ### Instructions to run the examples
@@ -113,24 +114,24 @@ A short description of the example and the expected result should able be includ
 ## Unit tests
 
 Unit tests are run by the CI system regularly (e.g., every night) or upon request from a GitHub Pull Request.
-For each tool we should provide some tests to check the main tool functionalities and check for regression issues.
+For each tool, we should provide some tests to check the main tool functionalities and check for regression issues.
 The test file should be added at `/test/sources/tools/<type>/<task_name>/<algorithm_name>`.
-For Python implementation the [Python `unittest` framework](https://docs.python.org/3/library/unittest.html) is used.
+For Python implementation, the [Python `unittest` framework](https://docs.python.org/3/library/unittest.html) is used.
 
 If the test needed specific dependencies besides the tool dependencies, they should be added in [`/tests/sources/requirements.txt`](/tasostefas/opendr_internal/blob/master/tests/sources/requirements.txt).
 This file uses the standard [pip requirements file format](https://pip.pypa.io/en/stable/reference/pip_install/#requirements-file-format).
 
 ## Example
-The example files have to be added in a dedicated folder in the `/projects` folder.
+The example files have to be added to a dedicated folder in the `/projects` folder.
 For example: ``/projects/<type>/<task_name>/algorithm_name``
-The example should be as simple as possible but still providing a meaningful application where the tool potentialities are demonstrated.
+The example should be as simple as possible but still providing a meaningful application where the tool's potentialities are demonstrated.
 It should preferably be a Webots project.
 
 Keeping in mind that OpenDR is a set of many different tools it is important to carefully choose the dependencies and try when possible and meaningful to reuse dependencies already included instead of adding new ones.
 New dependencies needed to run this specific example and that are not generically needed to run the tool, should be listed in the ``/projects/<type>/<task_name>/<algorithm_name>/dependencies.ini`` file.
 More information about listing dependencies is specified in the [Dependencies](#dependencies) section.
 
-The example should be designed in such a was that it is as simple and fast to execute as possible but still providing a meaningful application example.
+The example should be designed in such a way that it is as simple and fast to execute as possible but still providing a meaningful application example.
 
 ## PR checklist
 
@@ -153,5 +154,5 @@ Please check all these points before contributing a tool:
 
 Nice to have (not mandatory at the moment):
 1. C-based Inference Interface 
-2. DL model optimization targeting specific platforms based a third-party tool (e.g., ONNX, TensorRT, etc.)
+2. DL model optimization targeting specific platforms based on a third-party tool (e.g., ONNX, TensorRT, etc.)
 
