@@ -98,6 +98,10 @@ A single file named after the method should be added and should contain these in
 Adding documentation directly in the code is recommended to make the code more readable and understandable.
 But this is not considered part of the OpenDR API documentation needed to use the toolkit.
 
+When adding a new documentation file, please also make sure to add it to the documentation index:
+https://github.com/tasostefas/opendr_internal/blob/master/docs/reference/index.md
+
+
 ### Description of the method
 This includes a description of the method: what is the purpose of the method, which are the techniques used, an overview of the performance, etc.
 This is not intended to be a detailed description of how the method is implemented or all the research behind it, but it should give enough information to the user to understand if this method could be applied to his scenario.
@@ -117,6 +121,10 @@ Unit tests are run by the CI system regularly (e.g., every night) or upon reques
 For each tool, we should provide some tests to check the main tool functionalities and check for regression issues.
 The test file should be added at `/test/sources/tools/<type>/<task_name>/<algorithm_name>`.
 For Python implementation, the [Python `unittest` framework](https://docs.python.org/3/library/unittest.html) is used.
+
+If you add a new folder for testing your tool, then make sure that it is included in the test package list at:
+https://github.com/tasostefas/opendr_internal/blob/master/.github/workflows/tests_sources.yml#L54-L66
+
 
 If the test needed specific dependencies besides the tool dependencies, they should be added in [`/tests/sources/requirements.txt`](/tasostefas/opendr_internal/blob/master/tests/sources/requirements.txt).
 This file uses the standard [pip requirements file format](https://pip.pypa.io/en/stable/reference/pip_install/#requirements-file-format).
