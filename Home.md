@@ -1,5 +1,8 @@
 Welcome to the OpenDR wiki!
 
+## Documentation
+- [Reference Manual](/tasostefas/opendr_internal/blob/master/docs/reference/index.md)
+
 ## Installation of the OpenDR toolkit
 - [Development System Setup](/tasostefas/opendr_internal/wiki/Development-System-Setup/)
 
