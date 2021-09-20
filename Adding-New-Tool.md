@@ -65,17 +65,20 @@ You can find more details here: http://www.apache.org/legal/resolved.html#catego
 Dependencies will be automatically installed using a script and the Makefile system.
 For each tool, a `dependencies.ini` file should be created listing all the dependencies required to run the method.
 This file should be written using the [INI format](https://en.wikipedia.org/wiki/INI_file).
-Two different sections will be supported:
+Three different sections are supported:
 * `runtime`: includes dependencies required to execute the tool
-* `compilation`: includes dependencies required to compile the C/C++ code 
-Python tools require `runtime` dependencies only.
+* `compilation`: includes dependencies required to compile the C/C++ code. Python tools require `runtime` dependencies only.
+* `device`: includes the `opendr_device` key
 
-In each section one of the following keys can be used:
+In the `runtime` and `compilation` section, the following keys can be used:
 * `python`: listing the python modules. The value syntax should be the [standard pip requirements file format](https://pip.pypa.io/en/stable/reference/pip_install/#requirements-file-format)
 * `python-dependencies`: listing additional python packages that will be installed before the `python` dependencies to resolve prerequisites
 * `linux`: listing all the system packages required on Linux systems that will be installed using the system package manager
 * `macOS`: not implemented yet
 * `windows`: not implemented yet
+
+In the `device` section, the following keys can be used:
+* `opendr_device`: with valid options `cpu` and `gpu`. If the listed dependencies strictly require a GPU, the key has to be set to `gpu`. Otherwise, i.e., if a CPU suffices, the key should be set to `cpu` or can be omitted.
 
 Here is a sample `dependencies.ini` file.
 ```ini
@@ -86,11 +89,14 @@ linux=unzip wget
 
 [compilation]
 linux=g++
+
+[device]
+opendr_device=cpu
 ```
 
 ## Documentation
 All the documentation needed by the user should be added in the `/docs/reference` folder, i.e. in the Reference Manual of the OpenDR toolkit.
-A single file named after the method should be added and should contain these information:
+A single file named after the method should be added and should contain these informations:
 1. Description of the method
 2. Specifications of the API
 3. Instructions to run the example
