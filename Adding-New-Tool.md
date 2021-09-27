@@ -164,7 +164,8 @@ Please check all these points before contributing a tool:
 10. A continuous integration test for the tool has been added to `.github/workflows/tests_sources.yml`.
 11. Documentation has been included.
 12. At least one pre-trained model is provided.
-13. A meaningful name has been used for the PR.]
+13. A meaningful name has been used for the PR.
+14. Make sure you update the documentation index (please also refer to https://github.com/tasostefas/opendr_internal/pull/74)
 
 
 Nice to have (not mandatory at the moment):
