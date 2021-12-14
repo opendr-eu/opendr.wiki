@@ -27,3 +27,8 @@ To run the tests locally you can execute the following instruction from the Open
 ```sh
 python3 -m unittest discover -s tests/sources/
 ```
+
+Please make sure that you have installed the necessary dependecies:
+```sh
+sudo apt install cppcheck clang_format
+``` 
