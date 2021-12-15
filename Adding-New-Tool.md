@@ -20,7 +20,7 @@ The following instructions will provide paths using the following wildcards:
 ### New Tool Public API
 New tools should follow the OpenDR code guidelines and ensure a common interface:
 * the public API should extend the [`engine.BaseLearner`](/tasostefas/opendr_internal/blob/master/src/opendr/engine/learners.py#L18) abstract class
-* all the perception algorithms should inherit and extent the `engine.Learner` class and implement these methods:
+* all the perception algorithms should inherit and extent the [`engine.Learner`](/tasostefas/opendr_internal/blob/master/src/opendr/engine/learners.py#L461) class and implement these methods:
     * fit()
     * eval()
     * infer()
