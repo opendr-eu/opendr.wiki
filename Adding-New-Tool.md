@@ -158,7 +158,7 @@ Please check all these points before contributing a tool:
 4. Any binary models or data are removed from the contributed files. Binary models and/or data should go to the FTP server.
 5. There is no *duplicate* functionality in the code that is provided elsewhere (e.g. pip package, other repo that can be linked, etc.). If so, this should not be re-included in the repository.
 6. There is no leftover functionality that is not going to be used in the contributed code. If so, this should be removed to make the code easier to maintain.
-7. Appropriate tests to ensure that my code runs correctly (at least one interface check that checks that model works correctly with OpenDR datatypes and at least one functionality check with a pre-trained model).
+7. Appropriate tests to ensure that the code runs correctly (at least one interface check that checks that model works correctly with OpenDR datatypes and at least one functionality check with a pre-trained model).
 8. A continuous integration test for the tool has been added to `.github/workflows/tests_sources.yml`.
 9. Documentation has been included.
 10. At least one pre-trained model is provided.
