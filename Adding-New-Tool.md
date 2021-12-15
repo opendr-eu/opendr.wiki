@@ -153,20 +153,18 @@ Please check all these points before contributing a tool:
 
 
 1. The main functionality is provided in a Learner-based class.
-2. The Learner implementation follows the function signatures provided in Appendix A.1 of D2.1.
-3. infer(), train() and eval() work correctly with OpenDR data types (e.g., Dataset, Image, Target, etc.).
-4. save() and load() functions are provided.
-5. Data format specifications (Section 5.10.2 of D2.1) are followed for trained models.
-6. Any binary models or data are removed from the contributed files. Binary models and/or data should go to the FTP server.
-7. There is no *duplicate* functionality in the code that is provided elsewhere (e.g. pip package, other repo that can be linked, etc.). If so, this should not be re-included in the repository.
-8. There is no leftover functionality that is not going to be used in the contributed code. If so, this should be removed to make the code easier to maintain.
-9. Appropriate tests to ensure that my code runs correctly (at least one interface check that checks that model works correctly with OpenDR datatypes and at least one functionality check with a pre-trained model).
-10. A continuous integration test for the tool has been added to `.github/workflows/tests_sources.yml`.
-11. Documentation has been included.
-12. At least one pre-trained model is provided.
-13. A meaningful name has been used for the PR.
-14. Make sure you update the documentation index (please also refer to https://github.com/tasostefas/opendr_internal/pull/74)
-15. Make sure that an appropriate ``__init__.py`` file has been created to expose the public interface of your implementation. Please refer to (please also refer to https://github.com/tasostefas/opendr_internal/pull/133)
+2. infer(), train() and eval() work correctly with OpenDR data types (e.g., Dataset, Image, Target, etc.).
+3. save() and load() functions are provided.
+4. Any binary models or data are removed from the contributed files. Binary models and/or data should go to the FTP server.
+5. There is no *duplicate* functionality in the code that is provided elsewhere (e.g. pip package, other repo that can be linked, etc.). If so, this should not be re-included in the repository.
+6. There is no leftover functionality that is not going to be used in the contributed code. If so, this should be removed to make the code easier to maintain.
+7. Appropriate tests to ensure that my code runs correctly (at least one interface check that checks that model works correctly with OpenDR datatypes and at least one functionality check with a pre-trained model).
+8. A continuous integration test for the tool has been added to `.github/workflows/tests_sources.yml`.
+9. Documentation has been included.
+10. At least one pre-trained model is provided.
+11. A meaningful name has been used for the PR.
+12. Make sure you update the documentation index (please also refer to https://github.com/tasostefas/opendr_internal/pull/74)
+13. Make sure that an appropriate ``__init__.py`` file has been created to expose the public interface of your implementation. Please refer to (please also refer to https://github.com/tasostefas/opendr_internal/pull/133)
 
 
 Nice to have (not mandatory at the moment):
