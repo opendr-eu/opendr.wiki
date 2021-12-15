@@ -163,8 +163,8 @@ Please check all these points before contributing a tool:
 9. Documentation has been included.
 10. At least one pre-trained model is provided.
 11. A meaningful name has been used for the PR.
-12. Make sure you update the documentation index (please also refer to https://github.com/tasostefas/opendr_internal/pull/74)
-13. Make sure that an appropriate ``__init__.py`` file has been created to expose the public interface of your implementation. Please refer to (please also refer to https://github.com/tasostefas/opendr_internal/pull/133)
+12. Make sure you update the documentation index (please also refer to https://github.com/tasostefas/opendr_internal/blob/master/docs/reference/index.md)
+13. Make sure that an appropriate ``__init__.py`` file has been created to expose the public interface of your implementation.
 
 
 Nice to have (not mandatory at the moment):
