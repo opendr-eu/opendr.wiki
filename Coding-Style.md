@@ -94,11 +94,11 @@ We don't force PEP257 comments on all functions (especially, simple constructors
 
 #### #CS200 Default to C++ coding style for C
 
-If not specified otherwise by our coding style, use the [C++ coding style](cpp_coding_style.md)
+If not specified otherwise by our coding style, use the [C++ coding style](/tasostefas/opendr_internal/wiki/CPP-Coding-Style)
 
 #### #CS201 Use underscore case for symbol names
 
-Variables and functions names use the `underscore_case` notation (for type names use [#CS301](cpp_coding_style.md#cs301-pascal-case-for-type-names)).
+Variables and functions names use the `underscore_case` notation (for type names use [#CS301](/tasostefas/opendr_internal/wiki/CPP-Coding-Style#cs301-pascal-case-for-type-names).
 
 #### #CS202 Use uppercase underscore case for preprocessor constants and macros
 
