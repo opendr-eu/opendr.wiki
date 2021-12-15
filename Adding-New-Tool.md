@@ -24,7 +24,7 @@ New tools should follow the OpenDR code guidelines and ensure a common interface
     * fit()
     * eval()
     * infer()
-* the public API should use the [OpenDR data wrappers](/tasostefas/opendr_internal/blob/master/src/engine/data.py) to provide a homogeneous API
+* the public API should use the [OpenDR data wrappers](/tasostefas/opendr_internal/blob/master/src/opendr/engine/data.py) to provide a homogeneous API
 * they should be compatible with the [style guidelines](/tasostefas/opendr_internal/wiki/Coding-Style/)
 
 ### Files
