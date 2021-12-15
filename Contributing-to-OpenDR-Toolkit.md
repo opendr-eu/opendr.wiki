@@ -68,7 +68,7 @@ while (working) {
     }
 
     # Create the Pull Request (PR)
-    # this is can be done at an early development stage in order to open the
+    # this can be done at an early development stage in order to open the
     # discussion with the colleagues, share a TODO list and/or a description
     # of the aims. In such a case, the PR should be opened as a draft PR.
     if (someTimes or lastCommit) {
