@@ -3,10 +3,8 @@ Table of contents:
 - [Naming Conventions](#naming-conventions)
  - [Specific Naming Conventions](#specific-naming-conventions)
 - [Files](#files)
- - [Source Files](#source-files)
  - [Include Files and Include Statements](#include-files-and-include-statements)
 - [Statements](#statements)
- - [Types](#types)
  - [Inheritance](#inheritance)
  - [Variables](#variables)
  - [Loops](#loops)
@@ -575,7 +573,7 @@ if (a)
   doSomethingWithA(a);
 ```
 
-#### #CS367 Do never use the friend keyword (but for operator overloading).
+#### #CS367 Use `friend` keyword exclusively for operator overloading.
 
 #### #CS368 Avoid defining macros at all costs.
 
