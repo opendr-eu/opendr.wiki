@@ -11,7 +11,7 @@ git submodule update
 
 The OpenDR development system can be properly setup executing the following instruction in the terminal:
 ```sh
-source bin/setup.sh
+source bin/setup.bash
 ```
 
 This will set the environment variables, and create and activate a Python virtual environment to install toolkit dependencies locally.
