@@ -129,10 +129,10 @@ The test file should be added at `/test/sources/tools/<type>/<task_name>/<algori
 For Python implementation, the [Python `unittest` framework](https://docs.python.org/3/library/unittest.html) is used.
 
 If you add a new folder for testing your tool, then make sure that it is included in the test package list at:
-https://github.com/tasostefas/opendr_internal/blob/master/.github/workflows/tests_sources.yml#L54-L66
+https://github.com/opendr-eu/opendr/blob/master/.github/workflows/tests_sources.yml#L54-L66
 
 
-If the test needed specific dependencies besides the tool dependencies, they should be added in [`/tests/sources/requirements.txt`](/tasostefas/opendr_internal/blob/master/tests/sources/requirements.txt).
+If the test needed specific dependencies besides the tool dependencies, they should be added in [`/tests/sources/requirements.txt`](/opendr-eu/opendr/blob/master/tests/sources/requirements.txt).
 This file uses the standard [pip requirements file format](https://pip.pypa.io/en/stable/reference/pip_install/#requirements-file-format).
 
 ## Example
@@ -163,7 +163,7 @@ Please check all these points before contributing a tool:
 9. Documentation has been included.
 10. At least one pre-trained model is provided.
 11. A meaningful name has been used for the PR.
-12. Make sure you update the documentation index (please also refer to https://github.com/tasostefas/opendr_internal/blob/master/docs/reference/index.md)
+12. Make sure you update the documentation index (please also refer to https://github.com/opendr-eu/opendr/blob/master/docs/reference/index.md)
 13. Make sure that an appropriate ``__init__.py`` file has been created to expose the public interface of your implementation.
 
 
