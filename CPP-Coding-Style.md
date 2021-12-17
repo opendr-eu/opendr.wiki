@@ -20,7 +20,7 @@ Table of contents:
 ### Tools
 
 #### #CS300 OpenDR clang-format style compliance
-In order to facilitate the respect of our coding style, developer should respect the style defined in our clang format configuration file: https://github.com/tasostefas/opendr_internal/blob/master/.clang-format
+In order to facilitate the respect of our coding style, developer should respect the style defined in our clang format configuration file: https://github.com/opendr-eu/opendr/blob/master/.clang-format 
 `clang-format` may be used with the Atom text editor by installing the `atom-beautify` package (`apm install atom-beautify`) and setting `clang-format` as the default Beautifier for C and C++ languages.
 Note that no warnings are printed and the beautify has to be executed manually or you should enable the apply on save options.
 
