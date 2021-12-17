@@ -105,7 +105,7 @@ Adding documentation directly in the code is recommended to make the code more r
 But this is not considered part of the OpenDR API documentation needed to use the toolkit.
 
 When adding a new documentation file, please also make sure to add it to the documentation index:
-https://github.com/tasostefas/opendr_internal/blob/master/docs/reference/index.md
+https://github.com/opendr-eu/opendr/blob/master/docs/reference/index.md
 
 
 ### Description of the method
