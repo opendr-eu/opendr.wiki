@@ -2,7 +2,7 @@ This page defines the global coding style and Python and C coding styles. C++ co
   * [Generic Coding Style](#generic-coding-style)
   * [Python Coding Style](#python-coding-style)
   * [C Coding Style](#c-coding-style)
-  * [C++ Coding Style](/tasostefas/opendr_internal/wiki/CPP-Coding-Style)
+  * [C++ Coding Style](/opendr_eu/opendr/wiki/CPP-Coding-Style)
 
 ## Generic Coding Style
 
@@ -94,11 +94,11 @@ We don't force PEP257 comments on all functions (especially, simple constructors
 
 #### #CS200 Default to C++ coding style for C
 
-If not specified otherwise by our coding style, use the [C++ coding style](/tasostefas/opendr_internal/wiki/CPP-Coding-Style)
+If not specified otherwise by our coding style, use the [C++ coding style](/opendr-eu/opendr/wiki/CPP-Coding-Style)
 
 #### #CS201 Use underscore case for symbol names
 
-Variables and functions names use the `underscore_case` notation (for type names use [#CS301](/tasostefas/opendr_internal/wiki/CPP-Coding-Style#cs301-pascal-case-for-type-names).
+Variables and functions names use the `underscore_case` notation (for type names use [#CS301](/opendr-eu/opendr/wiki/CPP-Coding-Style#cs301-pascal-case-for-type-names).
 
 #### #CS202 Use uppercase underscore case for preprocessor constants and macros
 
