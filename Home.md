@@ -1,5 +1,5 @@
 Welcome to the OpenDR wiki! 
-You can find a list of all tools available in OpenDR toolkit, along with extensive usage examples in [Reference Manual](docs/reference/index.md)
+You can find a list of all tools available in OpenDR toolkit, along with extensive usage examples in [Reference Manual](docs/reference/index.md). Installation instruction for various platforms, along with development guidelines are also provided. 
 
 
 ## Installation 
