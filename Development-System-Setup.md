@@ -7,6 +7,11 @@ git submodule update
 ```
 
 
+### Toolkit Installation
+
+Toolkit, along with dependencies, can be automatically installed by typing `./bin/install.sh` in the OpenDR root directory.
+
+
 ### Environment Setup
 
 The OpenDR development system can be properly setup executing the following instruction in the terminal:
@@ -14,12 +19,7 @@ The OpenDR development system can be properly setup executing the following inst
 source bin/activate.sh
 ```
 
-This will set the environment variables, and create and activate a Python virtual environment to install toolkit dependencies locally.
-
-### Toolkit Installation
-
-Toolkit, along with dependencies, can be automatically installed by typing `./bin/install.sh` in the OpenDR root directory.
-
+This will set the environment variables and activate the Python virtual environment created during installation.
 
 ### Running Tests Locally
 
