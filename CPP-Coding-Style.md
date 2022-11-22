@@ -24,12 +24,12 @@ In order to facilitate the respect of our coding style, developer should respect
 `clang-format` may be used with the Atom text editor by installing the `atom-beautify` package (`apm install atom-beautify`) and setting `clang-format` as the default Beautifier for C and C++ languages.
 Note that no warnings are printed and the beautify has to be executed manually or you should enable the apply on save options.
 
-On Ubuntu, `clang-format` 6.0 can be installed from APT and then you have to install `clang-format` Atom package:
+On Ubuntu, `clang-format` 10.0 can be installed from APT and then you have to install `clang-format` Atom package:
 
 ```
 sudo apt remove clang-format clang-format-3.8  # if required
-sudo apt install clang-format-6.0
-sudo ln -s /usr/bin/clang-format-6.0 /usr/bin/clang-format
+sudo apt install clang-format-10.0
+sudo ln -s /usr/bin/clang-format-10.0 /usr/bin/clang-format
 ```
 
 It may be needed to patch atom beautify with this: https://github.com/Glavin001/atom-beautify/issues/2290
