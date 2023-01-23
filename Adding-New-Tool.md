@@ -1,10 +1,12 @@
 New tools added to the OpenDR GitHub repo should provide the following files:
 * source code to apply the tool for training and inference
+* ROS and ROS2 nodes using the tool for inference
 * documentation of the tools including:
   * a short description of the method itself.
     It is not necessary to give all the details, but it is good to link to the related paper or reference if any.
   * details description of the API needed by the user to apply the tool to her scenario
   * step-by-step description about how to run the example
+  * ROS/ROS2 documentation entries
 * unit tests
 * example (preferably using Webots) of how to apply the tool to a scenario
 * at least one pretrained model ready for inference
@@ -94,12 +96,80 @@ linux=g++
 opendr_device=cpu
 ```
 
+### ROS and ROS2 nodes
+
+The new tool should be accompanied by a ROS node and a ROS2 node demonstrating its inference capabilities through ROS.
+
+### ROS Node
+
+#### General
+
+The ROS nodes should be placed in `/projects/opendr_ws/src/opendr_<type>/scripts/` and declared in `CMakeLists.txt` located in
+`/projects/opendr_ws/src/opendr_<type>/`, e.g. the [CMakeLists.txt](/opendr-eu/opendr/blob/master/projects/opendr_ws/src/opendr_perception/CMakeLists.txt#L30-L42)
+file for the `opendr_perception` package. Any additional ROS dependencies should be declared in `package.xml` located in
+`/projects/opendr_ws/src/opendr_<type>/`, e.g. the [package.xml](/opendr-eu/opendr/blob/master/projects/opendr_ws/src/opendr_perception/package.xml)
+file for the `opendr_perception` package.
+
+#### Node source code
+
+The new node should be as consistent with already existing nodes as possible. Some important points are:
+
+1. Node file name should be consistent with other nodes, i.e. `<task_name>_node.py`, or `<task_name>_<algorithm_name>_node.py`
+if there are multiple nodes per <task_name> with different <algorithm_names>.
+2. Similarly, when [initializing the node](/opendr-eu/opendr/blob/master/projects/opendr_ws/src/opendr_perception/scripts/pose_estimation_node.py#L82) its name should be `opendr_<task_name>_node` or `opendr_<task_name>_<algorithm_name>_node`
+so it is easily identifiable through ROS.
+3. When initializing the input topic subscriber make sure to
+[set the queue](/opendr-eu/opendr/blob/master/projects/opendr_ws/src/opendr_perception/scripts/pose_estimation_node.py#L83)
+appropriately so the node does not suffer from any delay, see [known issues](/opendr-eu/opendr/blob/master/docs/reference/issues.md#issue-some-ros-nodes-have-a-noticable-lag).
+4. OpenDR ROS nodes use `argparse` so as to have a consistent interface and to streamline their usage. Consequently, the node
+should have a [similar interface to other existing nodes](/opendr-eu/opendr/blob/master/projects/opendr_ws/src/opendr_perception/scripts/pose_estimation_node.py#L115-L129)
+depending on its input/output modality.
+5. In addition to the previous point, it is important that arguments should follow a naming format similar to other ROS nodes,
+e.g. image input topics should be similar to `input_rgb_image_topic` or `input_infra_image_topic`.
+6. The node should define some helpful shortcuts in `argparse`, e.g. `-i` for the input topic argument.
+7. All OpenDR nodes have default topic names for their most expected usage, so they are plug and play for simple testing.
+For example a node that takes RGB images as input, should default to `/usb_cam/image_raw` input topic so it works with the basic
+`usb_cam` package straight away.
+8. The device on which the node will execute (CPU/GPU) should be
+[handled automatically](/opendr-eu/opendr/blob/master/projects/opendr_ws/src/opendr_perception/scripts/pose_estimation_node.py#L131-L142),
+depending on the argument provided.
+9. Check whether the new node needs any new [bridge methods](/opendr-eu/opendr/blob/master/projects/opendr_ws/src/opendr_bridge/src/opendr_bridge/bridge.py)
+for its data input/output and make sure it uses OpenDR data formats.
+10. If the node requires any custom service or message, it can be added in the `opendr_bridge` package, similar to other OpenDR
+[services](/opendr-eu/opendr/blob/master/projects/opendr_ws/src/opendr_bridge/srv) and [messages](/opendr-eu/opendr/blob/master/projects/opendr_ws/src/opendr_bridge/msg).
+Remember to declare the new messages and services in [CMakeLists.txt](/opendr-eu/opendr/blob/master/projects/opendr_ws/src/opendr_bridge/CMakeLists.txt#L14-L34).
+
+### ROS2 Node
+
+#### General
+The ROS2 nodes should be placed in `/projects/opendr_ws_2/src/opendr_<type>/opendr_<type>/` and declared in
+`setup.py` located in `/projects/opendr_ws_2/src/opendr_<type>/`, e.g. the [setup.py](/opendr-eu/opendr/blob/master/projects/opendr_ws_2/src/opendr_perception/setup.py#L21-L54)
+file for the `opendr_perception` package. Any additional ROS2 dependencies should be declared in `package.xml` located in
+`/projects/opendr_ws_2/src/opendr_<type>/`, e.g. the [package.xml](/opendr-eu/opendr/blob/master/projects/opendr_ws_2/src/opendr_perception/package.xml)
+file for the `opendr_perception` package.
+
+#### Node source code
+
+The ROS2 node should follow the same guidelines as the [ROS node source code above](#ros-node) with the following differences:
+
+1. The node initialization and setting of the queue from points 2 and 3 from above are done in slightly different ways as can be seen
+[here](/opendr-eu/opendr/blob/master/projects/opendr_ws_2/src/opendr_perception/opendr_perception/pose_estimation_node.py#L59)
+and [here](/opendr-eu/opendr/blob/master/projects/opendr_ws_2/src/opendr_perception/opendr_perception/pose_estimation_node.py#L61), but the same rules apply.
+2. The default input topic name of `usb_cam` from point 7 is `/image_raw` for the ROS2 package.
+3. The `opendr_bridge` package of ROS2 for point 9 from above  can be found
+[here](/opendr-eu/opendr/blob/master/projects/opendr_ws_2/src/opendr_bridge/opendr_bridge/bridge.py).
+4. ROS2 requires a C++ package to define services and messages, so any custom services and messages needed are defined in the
+`opendr_interface` package instead of `opendr_bridge` in ROS, [here](/opendr-eu/opendr/blob/master/projects/opendr_ws_2/src/opendr_interface/srv)
+and [here](/opendr-eu/opendr/blob/master/projects/opendr_ws_2/src/opendr_interface/msg) respectively.
+Remember to declare the new messages and services in [CMakeLists.txt](/opendr-eu/opendr/blob/master/projects/opendr_ws_2/src/opendr_interface/CMakeLists.txt#L29-L37).
+
 ## Documentation
 All the documentation needed by the user should be added in the `/docs/reference` folder, i.e. in the Reference Manual of the OpenDR toolkit.
 A single file named after the method should be added and should contain these informations:
 1. Description of the method
 2. Specifications of the API
 3. Instructions to run the example
+4. ROS/ROS2 node documentation
 
 Adding documentation directly in the code is recommended to make the code more readable and understandable.
 But this is not considered part of the OpenDR API documentation needed to use the toolkit.
@@ -120,6 +190,20 @@ This includes the description of the function arguments, returned values, and fu
 ### Instructions to run the examples
 The last section of the documentation page should include the step-by-step instructions to run the provided example.
 A short description of the example and the expected result should able be included.
+
+### ROS/ROS2 documentation
+
+If the nodes are perception nodes, new entries should be added in the 
+[ROS README index](/opendr-eu/opendr/blob/master/projects/opendr_ws/README.md#structure) 
+and [ROS2 README index](/opendr-eu/opendr/blob/master/projects/opendr_ws_2/README.md#structure),
+that link to the corresponding entries on the 
+[main ROS README](/opendr-eu/opendr/blob/master/projects/opendr_ws/src/opendr_perception/README.md) 
+and [main ROS2 README](/opendr-eu/opendr/blob/master/projects/opendr_ws_2/src/opendr_perception/README.md) respectively.
+
+If any new bridge methods are added in the `opendr_bridge` packages, they should be documented in 
+[ROS `opendr_bridge` doc](/opendr-eu/opendr/blob/master/docs/reference/opendr-ros-bridge.md) 
+and [ROS2 `opendr_bridge` doc](/opendr-eu/opendr/blob/master/docs/reference/ros2bridge.md) respectively.
+
 
 ## Unit tests
 
@@ -161,10 +245,11 @@ Please check all these points before contributing a tool:
 7. Appropriate tests to ensure that the code runs correctly (at least one interface check that checks that model works correctly with OpenDR datatypes and at least one functionality check with a pre-trained model).
 8. A continuous integration test for the tool has been added to `.github/workflows/tests_sources.yml`.
 9. Documentation has been included.
-10. At least one pre-trained model is provided.
-11. A meaningful name has been used for the PR.
-12. Make sure you update the documentation index (please also refer to https://github.com/opendr-eu/opendr/blob/master/docs/reference/index.md)
-13. Make sure that an appropriate ``__init__.py`` file has been created to expose the public interface of your implementation.
+10. ROS and ROS2 nodes are provided, and their documentation entries are added.
+11. At least one pre-trained model is provided.
+12. A meaningful name has been used for the PR.
+13. Make sure you update the documentation index (please also refer to https://github.com/opendr-eu/opendr/blob/master/docs/reference/index.md)
+14. Make sure that an appropriate ``__init__.py`` file has been created to expose the public interface of your implementation.
 
 
 Nice to have (not mandatory at the moment):
