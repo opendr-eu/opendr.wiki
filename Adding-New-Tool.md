@@ -44,7 +44,13 @@ The files in `/src` are tested by the CI (Continuous Integration) system to chec
 Tests on original files taken from third-party that are copied and pasted without modifications can be skipped.
 In particular, the OpenDR license test should be skipped because it is now allowed to change license and copyrights of third-party code.
 It is possible to skip tests for a folder by adding the path to the `skippedDirectoryPaths` variable in the [test itself](https://github.com/tasostefas/opendr_internal/blob/12982dfac04ea47366c08d05e642e49b58ad3dc0/tests/sources/test_license.py#L81-L83).
- 
+
+Tests are run automatically based on the label set in the pull request.
+The following options are available:
+- `test sources` (mandatory): ensures codestyle guides are met.
+- `test tools` (mandatory): installs the toolkit from sources and ensures the addition does not introduce conflicts with existing tools.
+- `test release` (mandatory if a pip wheel is created): generates a pip wheel from the current branch, installs it on a clean system and ensures the test provided in the test suite works accordingly. 
+
 ### Third-party Code and License
 
 If not modified and available on a public GitHub repo, third-party code should be linked (as a "submodule") instead of copied in the OpenDR repository.
@@ -217,8 +223,8 @@ https://github.com/opendr-eu/opendr/blob/master/.github/workflows/tests_suite.ym
 A total of four entries should be added in the following jobs: 
 
 - `test-tools`: always
-- `test-wheel`: only if a wheel should be created for the added tool, in which case it should also be added to `./packages.txt`.
-- `test-wheel-separate`: only if a wheel should be created for the added tool, in which case it should also be added to `./packages.txt`.
+- `test-wheel`: only if a pip wheel should be created for the added tool, in which case it should also be added to `./packages.txt`.
+- `test-wheel-separate`: only if a pip wheel should be created for the added tool, in which case it should also be added to `./packages.txt`.
 - `test-docker`: always
 
 If the test needed specific dependencies besides the tool dependencies, they should be added in [`/tests/sources/requirements.txt`](/opendr-eu/opendr/blob/master/tests/sources/requirements.txt).
