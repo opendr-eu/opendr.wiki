@@ -213,8 +213,13 @@ The test file should be added at `/test/sources/tools/<type>/<task_name>/<algori
 For Python implementation, the [Python `unittest` framework](https://docs.python.org/3/library/unittest.html) is used.
 
 If you add a new folder for testing your tool, then make sure that it is included in the test package list at:
-https://github.com/opendr-eu/opendr/blob/master/.github/workflows/tests_sources.yml#L54-L66
+https://github.com/opendr-eu/opendr/blob/master/.github/workflows/tests_suite.yml
+A total of four entries should be added in the following jobs: 
 
+- `test-tools`: always
+- `test-wheel`: only if a wheel should be created for the added tool, in which case it should also be added to `./packages.txt`.
+- `test-wheel-separate`: only if a wheel should be created for the added tool, in which case it should also be added to `./packages.txt`.
+- `test-docker`: always
 
 If the test needed specific dependencies besides the tool dependencies, they should be added in [`/tests/sources/requirements.txt`](/opendr-eu/opendr/blob/master/tests/sources/requirements.txt).
 This file uses the standard [pip requirements file format](https://pip.pypa.io/en/stable/reference/pip_install/#requirements-file-format).
@@ -243,14 +248,19 @@ Please check all these points before contributing a tool:
 5. There is no *duplicate* functionality in the code that is provided elsewhere (e.g. pip package, other repo that can be linked, etc.). If so, this should not be re-included in the repository.
 6. There is no leftover functionality that is not going to be used in the contributed code. If so, this should be removed to make the code easier to maintain.
 7. Appropriate tests to ensure that the code runs correctly (at least one interface check that checks that model works correctly with OpenDR datatypes and at least one functionality check with a pre-trained model).
-8. A continuous integration test for the tool has been added to `.github/workflows/tests_sources.yml`.
-9. Documentation has been included.
+8. A continuous integration test for the tool has been added to `.github/workflows/tests_sources.yml`, `.github/workflows/tests_suite.yml` and `.github/workflows/tests_suite_develop.yml`.
+9. Documentation has been included:
+  - A markdown document should be included under `./docs/reference`, choosing a meaningful name like for example `lightweight-open-pose.md`.
+    The document should state all the methods provided by the tool, the arguments it takes, the default values and lastly a snippet about how to use the tool.
+  - The documentation [index](./docs/reference/index.md) must reference the tool documentation.
+  - The demo provided along with the tool should include a `README.md` file that explains how the demo can be run and which are the available parameters.
+  - The documentation [index](./docs/reference/index.md) must reference the demo.
 10. ROS and ROS2 nodes are provided, and their documentation entries are added.
 11. At least one pre-trained model is provided.
 12. A meaningful name has been used for the PR.
 13. Make sure you update the documentation index (please also refer to https://github.com/opendr-eu/opendr/blob/master/docs/reference/index.md)
-14. Make sure that an appropriate ``__init__.py`` file has been created to expose the public interface of your implementation.
-
+14. Make sure that an appropriate `__init__.py` file has been created to expose the public interface of your implementation.
+15. A changelog entry should be added about the added tool in the `CHANGELOG.md` file. 
 
 Nice to have (not mandatory at the moment):
 1. C-based Inference Interface 
